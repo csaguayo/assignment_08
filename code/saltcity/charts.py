@@ -95,10 +95,10 @@ def make_shop_map(
 ) -> folium.Map:
     """Map existing coffee shops and their competitors."""
     fmap = folium.Map(
-        location=SYRACUSE,
-        zoom_start=12,
-    )
-
+    location=SYRACUSE,
+    zoom_start=12,
+    tiles="CartoDB positron",
+)
     revenue = orders.groupby("shop")["total"].sum()
     largest_revenue = revenue.max() if not revenue.empty else 0
 
@@ -160,7 +160,7 @@ def make_choropleth(
         featureidkey="properties.zip",
         color=column,
         color_continuous_scale="Oranges",
-        map_style="open-street-map",
+        map_style="carto-positron",
         center={"lat": 43.06, "lon": -76.14},
         zoom=9.5,
         opacity=0.75,

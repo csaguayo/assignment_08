@@ -1,12 +1,19 @@
-Write your reflection here.
+As an entrepreneur, I found this assignment particularly interesting because it demonstrated how geographic data and customer behavior can inform a strategic business expansion decision.
 
-See reflection.md for what makes a good reflection — be specific, use the
-terminology from this assignment (heatmap, violin plot, interactive chart, hover,
-Folium marker, popup, choropleth, GeoJSON, polygon, spatial join,
-point-in-polygon, coordinate reference system, projection, centroid, haversine
-distance, feature engineering, rule-based classification, validation set,
-agreement, anchor, site score), and make it actionable.
+One concept I initially struggled with was the difference between a traditional merge and a spatial join. A point-in-polygon operation allowed us to assign customers' home and work coordinates to ZIP code polygons. I also learned why the coordinate reference system and projection matter when calculating centroids, and how haversine distance can measure the distance between geographic locations. I would like to practice spatial joins independently using another geographic dataset, particularly when polygons overlap or coordinates are missing.
 
-Two questions to answer along the way:
-- Why does the "where members live" map point to the wrong place?
-- What can't this data tell you? (Think about the members who live in Clay.)
+The rule-based classification was another important learning experience. The baseline classifier achieved 76.7% agreement with the validation set, but its accuracy for the "other" category was 0%. Through feature engineering and changes to the classification rules involving time, distance from home and work, and commuting detours, the overall agreement increased to 88.8%. The "near home" category improved from 53.45% to 90.91%, and the "other" category improved to 77.5%. This taught me that overall accuracy alone can be misleading. In future projects, I want to practice adjusting one classification rule at a time so I can better understand which individual changes improve performance.
+
+I also learned how different visualizations answer different business questions. A heatmap identifies patterns in customer activity, while a violin plot communicates the distribution of order totals. An interactive chart allows users to hover over specific observations, and a Folium marker and popup communicate information about individual locations. Choropleth maps use GeoJSON polygons to communicate geographic differences in membership, demand, and site scores.
+
+One technical difficulty I encountered was running individual Python modules instead of running the entire Streamlit application. This produced relative import errors. I now better understand the difference between a standalone script and a module that belongs to a Python package. I also encountered an OpenStreetMap access error, which helped me recognize that a visualization can have functioning data and geographic layers even when an external map provider fails.
+
+The "where members live" map points to the wrong place because residential concentration does not necessarily represent where customers are when they purchase coffee. Members who live in Clay may purchase coffee near their workplaces or during their commutes. Assigning each classified visit a geographic anchor provides a better representation of existing purchasing behavior than simply counting members by their residential ZIP codes.
+
+Based on the site score, I would recommend ZIP code 13057 in East Syracuse. It recorded 3,618 anchored visits and was 8.82 kilometers from the nearest Salt City shop and 9.55 kilometers from the nearest modeled competitor. Its site score was approximately 74 times greater than that of the second-ranked ZIP code.
+
+However, this data cannot tell us how frequently members who live in Clay would purchase coffee if a location opened closer to their homes. Their observed purchasing behavior is influenced by the existing locations. The absence of current purchases anchored in an area does not necessarily indicate an absence of potential demand.
+
+Before making a final business decision, I would supplement this analysis with customer surveys, traffic data, commercial real estate costs, and financial projections. I would particularly like to investigate whether opening a location in Clay could generate additional demand rather than simply redistribute existing purchases.
+
+My biggest takeaway is that data analysis is not just about producing accurate calculations or passing automated tests. It is also about understanding what the data represents, recognizing its limitations, and asking the right questions before making a business decision.
