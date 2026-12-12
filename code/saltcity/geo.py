@@ -50,6 +50,8 @@ def points_in_zips(
         predicate="within",
     )
 
+    joined = joined.loc[~joined.index.duplicated(keep="first")]
+
     return joined["zip"].reindex(frame.index)
 
 
